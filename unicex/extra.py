@@ -306,7 +306,8 @@ def generate_tv_link(exchange: Exchange, market_type: MarketType, symbol: str) -
     Возвращает:
         `str`: Ссылка для TradingView.
     """
-    symbol = normalize_symbol(symbol)
+    quote: Literal["USDT", "USDC"] = "USDC" if exchange == Exchange.HYPERLIQUID else "USDT"
+    symbol = normalize_symbol(symbol, quote=quote)
     exchange_str = "GATEIO" if exchange == Exchange.GATE else str(exchange)
     if market_type == MarketType.FUTURES:
         return f"https://www.tradingview.com/chart/?symbol={exchange_str}:{symbol}.P"
